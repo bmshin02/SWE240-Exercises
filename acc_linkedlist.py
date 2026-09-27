@@ -10,11 +10,13 @@ class AccountLinkedList:
             self.init_deposit = init_deposit
 
         def print_acc(self):
+            print("------------")
             print(f"User ID: {self.user_id}")
             print(f"Name: {self.name}")
             print(f"Address: {self.address}")
             print(f"SSN: {self.ssn}")
             print(f"Initial Deposit: {self.init_deposit}")
+            print("------------")
             
 
     def __init__(self): 
@@ -31,9 +33,34 @@ class AccountLinkedList:
         # temp 
         acc.user_id = self.size
 
+        # if empty
         if self.size == 0:
             self.head.next = acc
             self.size += 1
+            return
+
+        print(acc.name)
+        # default insertion
+        previous = self.head
+        current = self.head
+        for i in range(0, self.size):
+            # fill in empty spots
+            previous = current
+            current = current.next
+            if i != current.user_id:
+                temp = current
+                previous.next = acc
+                acc.next = temp
+                self.size += 1
+                return
+
+        acc.next = self.tail
+        current.next = acc
+        self.size += 1
+    
+    # def delete_user(self, user_id):
+
+
 
     def print_list(self):
         # empty check
@@ -41,12 +68,14 @@ class AccountLinkedList:
             print(f"List is empty")
             return
         
-        current = self.head
+        current = self.head.next
 
         # continue until you reach tail which has None in next
-        while current.next:
-            current = current.next
+        while current is not self.tail:
             current.print_acc()
+            current = current.next
+
+        
 
 
 
