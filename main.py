@@ -11,8 +11,8 @@ def main():
     Bank.add_user("Sam Rivera", "27 Cedar Road", "000-00-0004", 250)
     Bank.add_user("Taylor Brooks", "65 Elm Drive", "000-00-0005", 3000)
 
-
-    Bank.print_list()
+    Bank.delete_user(3)
+    # Bank.print_list()
 
 
 

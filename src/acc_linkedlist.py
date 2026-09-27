@@ -20,46 +20,44 @@ class AccountLinkedList:
             
 
     def __init__(self): 
-        # create empty list with sentinels
-        self.head = self.Account(None, None, None, None, None, None)
-        self.tail = self.Account(None, None, None, None, None, None)
-        self.head.next = self.tail
-        # self.tail.prev = self.head
+        self.head = None
+        self.tail = None
+
         self.size = 0
 
     def add_user(self, name, address, ssn, init_deposit): 
         acc = self.Account(None, -1, name, address, ssn, init_deposit)
 
-        # temp 
         acc.user_id = self.size
 
-        # if empty
-        if self.size == 0:
-            self.head.next = acc
-            self.size += 1
-            return
+        if self.is_empty(): 
+            self.head = acc
+        else: 
+            current = self.head
+            while current.next:
+        
+                current = current.next
 
-        print(acc.name)
-        # default insertion
-        previous = self.head
-        current = self.head
-        for i in range(0, self.size):
-            # fill in empty spots
-            previous = current
-            current = current.next
-            if i != current.user_id:
-                temp = current
-                previous.next = acc
-                acc.next = temp
-                self.size += 1
-                return
+            # current next is null than next is new account
+            current.next = acc
 
-        acc.next = self.tail
-        current.next = acc
         self.size += 1
-    
-    # def delete_user(self, user_id):
 
+    def delete_user(self, user_id):
+        acc = self.find_user(user_id)
+        print(f"acc: {acc.name}")
+        return
+
+    def find_user(self, id):
+        current = self.head
+        while current: 
+            if current.user_id == id:
+                return current 
+            current = current.next
+        print("Could not find ID")
+
+    def is_empty(self):
+        return self.size == 0
 
 
     def print_list(self):
@@ -68,10 +66,10 @@ class AccountLinkedList:
             print(f"List is empty")
             return
         
-        current = self.head.next
+        current = self.head
 
         # continue until you reach tail which has None in next
-        while current is not self.tail:
+        while current:
             current.print_acc()
             current = current.next
 
