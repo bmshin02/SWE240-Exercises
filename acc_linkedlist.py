@@ -1,8 +1,8 @@
 class AccountLinkedList:
     class Account:
-        def __init__(self, next, prev, user_id, name, address, ssn, init_deposit):
+        def __init__(self, next, user_id, name, address, ssn, init_deposit):
             self.next = next
-            self.prev = prev 
+            # self.prev = prev 
             self.user_id = user_id
             self.name = name
             self.address = address
@@ -19,14 +19,14 @@ class AccountLinkedList:
 
     def __init__(self): 
         # create empty list with sentinels
-        self.head = self.Account(None, None, None, None, None, None, None)
-        self.tail = self.Account(None, None, None, None, None, None, None)
+        self.head = self.Account(None, None, None, None, None, None)
+        self.tail = self.Account(None, None, None, None, None, None)
         self.head.next = self.tail
-        self.tail.prev = self.head
+        # self.tail.prev = self.head
         self.size = 0
 
     def add_user(self, name, address, ssn, init_deposit): 
-        acc = self.Account(None, None, -1, name, address, ssn, init_deposit)
+        acc = self.Account(None, -1, name, address, ssn, init_deposit)
 
         # temp 
         acc.user_id = self.size
