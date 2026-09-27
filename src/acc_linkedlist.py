@@ -2,7 +2,6 @@ class AccountLinkedList:
     class Account:
         def __init__(self, next, user_id, name, address, ssn, init_deposit):
             self.next = next
-            # self.prev = prev 
             self.user_id = user_id
             self.name = name
             self.address = address
@@ -44,15 +43,27 @@ class AccountLinkedList:
         self.size += 1
 
     def delete_user(self, user_id):
-        acc = self.find_user(user_id)
-        print(f"acc: {acc.name}")
+        acc, previous = self.find_user(user_id)
+        if not acc and previous:
+            print("[delete_user] variables are None")
+
+        if acc == self.head:
+            self.head = None
+        elif acc.next:
+            previous.next = acc.next
+        else: 
+            previous.next = None
+
+        print(f"[delete_user] successfully deleted {acc.name}")
         return
 
     def find_user(self, id):
+        previous = None
         current = self.head
         while current: 
             if current.user_id == id:
-                return current 
+                return current, previous 
+            previous = current
             current = current.next
         print("Could not find ID")
 
