@@ -1,19 +1,22 @@
+
+
 from src.acc_linkedlist import AccountLinkedList
 
+from tests.t1_sorted_linkedlist import TestSortedLinkedList
+import unittest
 
 def main():
-    Bank = AccountLinkedList()
 
-    # Account(name, address, ssn, init_deposit)
-    Bank.print_list()
-    Bank.add_user("Alex Carter", "12 Maple Lane", "000-00-0001", 500)
-    Bank.add_user("Maya Chen", "48 Oak Street", "000-00-0002", 1200)
-    Bank.add_user("Jordan Lee", "93 Pine Avenue", "000-00-0003", 750)
-    Bank.add_user("Sam Rivera", "27 Cedar Road", "000-00-0004", 250)
-    Bank.add_user("Taylor Brooks", "65 Elm Drive", "000-00-0005", 3000)
+    user_input = input("Enter Test Number: ")
 
-    Bank.delete_user(3)
-    Bank.print_list()
+    suite = unittest.TestSuite()
+
+    if user_input == "1":
+        suite.addTest(TestSortedLinkedList("test_empty_list"))
+        suite.addTest(TestSortedLinkedList("test_multiple_users_in_list"))
+    
+    runner = unittest.TextTestRunner()
+    runner.run(suite)
 
 
 
