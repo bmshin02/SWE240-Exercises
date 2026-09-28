@@ -20,10 +20,12 @@ def main():
         suite.addTest(TestAddUser("test_add_empty"))
         suite.addTest(TestAddUser("test_add_multiple"))
         suite.addTest(TestAddUser("test_add_after_deletion"))
+        suite.addTest(TestAddUser("test_add_after_multiple_deletions"))
     elif user_input == "3":
         suite.addTest(TestDeleteUser("test_delete_first"))
         suite.addTest(TestDeleteUser("test_delete_middle"))
         suite.addTest(TestDeleteUser("test_delete_last"))
+        suite.addTest(TestDeleteUser("test_delete_same_index"))
     
     runner = unittest.TextTestRunner()
     runner.run(suite)

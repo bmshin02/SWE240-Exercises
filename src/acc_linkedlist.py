@@ -40,19 +40,29 @@ class AccountLinkedList:
         else: 
             current = self.head
             while current.next:
-        
+                if current.next:
+                    diff = current.next.user_id - current.user_id
+                    if diff > 1:
+                        acc.user_id = current.user_id + 1
+                        acc.next = current.next
+                        acc.prev = current
+                        acc.next.prev = acc
+                        current.next = acc
+                        self.size += 1
+                        return 
+                
                 current = current.next
 
             # current next is null than next is new account
             acc.prev = current
             current.next = acc
-
         self.size += 1
 
     def delete_user(self, user_id):
         acc = self.find_user(user_id)
         if not acc:
             print("[delete_user] could not find user")
+            return
 
         if acc.prev:
             acc.prev.next = acc.next
@@ -65,16 +75,19 @@ class AccountLinkedList:
         acc.delete()
 
         self.size -= 1
-        print(f"[delete_user] successfully deleted")
+        # print(f"[delete_user] successfully deleted")
         return
 
     def find_user(self, id):
+        if(id > self.size): 
+            print("ID does not exist")
+            return None
         current = self.head
         while current: 
             if current.user_id == id:
                 return current
             current = current.next
-        print("Could not find ID")
+        print("ID does not exist")
 
     def is_empty(self):
         return self.size == 0
@@ -89,7 +102,6 @@ class AccountLinkedList:
         user_list = []
         current = self.head
 
-        # continue until you reach tail which has None in next
         while current:
             # current.print_acc()
             user_list.append([current.name, current.user_id])
