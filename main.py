@@ -2,6 +2,7 @@ from tests.t1_sorted_linkedlist import TestSortedLinkedList
 from tests.t2_add_user import TestAddUser
 from tests.t3_delete_user import TestDeleteUser
 from tests.t4_pay_user_to_user import TestPayUserToUser
+from tests.t5_get_median import TestGetMedian
 import unittest
 
 def main():
@@ -26,6 +27,12 @@ def main():
     elif user_input == "4":
         suite.addTest(TestPayUserToUser("test_user_to_user_possible"))
         suite.addTest(TestPayUserToUser("test_user_to_user_impossible"))
+    elif user_input == "5":
+        suite.addTest(TestGetMedian("test_median_empty"))
+        suite.addTest(TestGetMedian("test_median_small_population"))
+        suite.addTest(TestGetMedian("test_median_even_population"))
+        suite.addTest(TestGetMedian("test_median_single_population"))
+        suite.addTest(TestGetMedian("test_median_with_deletion"))
 
     runner = unittest.TextTestRunner()
     runner.run(suite)

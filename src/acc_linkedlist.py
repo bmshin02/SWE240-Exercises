@@ -1,3 +1,5 @@
+import math
+
 class AccountLinkedList:
     class Account:
         def __init__(self, next, prev, user_id, name, address, ssn, deposit):
@@ -102,6 +104,24 @@ class AccountLinkedList:
         # payer.print_acc()
         # payee.print_acc()
     
+    def get_median_id(self):
+        if self.size == 0:
+            print("List size is 0")
+            return 0
+
+        mid_index = math.ceil(self.size / 2)
+
+        current = self.head
+        for i in range(mid_index - 1):
+            current = current.next
+        median = current.user_id
+
+        if self.isEven(self.size):
+            median = (median + current.next.user_id) / 2
+            # print(median)
+
+        return median
+    
     ## HELPER FUNCTIONS
     def find_user(self, id):
         current = self.head
@@ -131,5 +151,11 @@ class AccountLinkedList:
 
         return user_list
 
+    def isEven(self, num):
+        remainder = num % 2
+        if remainder == 0: 
+            return True
+        else:
+            return False
 
 
