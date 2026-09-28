@@ -61,7 +61,7 @@ class AccountLinkedList:
     def delete_user(self, user_id):
         acc = self.find_user(user_id)
         if not acc:
-            print("[delete_user] could not find user")
+            print(f"[delete_user] could not find user {user_id}")
             return
 
         if acc.prev:
@@ -83,14 +83,8 @@ class AccountLinkedList:
         payee = self.find_user(payee_id)
 
     
-
-
-    
     ## HELPER FUNCTIONS
     def find_user(self, id):
-        if(id > self.size): 
-            print("ID does not exist")
-            return None
         current = self.head
         while current: 
             if current.user_id == id:

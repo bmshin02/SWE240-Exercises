@@ -52,12 +52,14 @@ class TestAddUser(unittest.TestCase):
         bank.add_user("Riley Brooks", "82 Elm Street", "000-00-0007", 425)      # 6
 
         bank.delete_user(1)
-        bank.delete_user(4)      
+        bank.delete_user(4)
         bank.delete_user(6)
 
         user_list = bank.print_list()
         self.assertEqual(
             [["Alex Carter", 0], ["Jordan Lee", 2], ["Taylor Morgan", 3], ["Casey Patel", 5]], user_list)
+
+        # print(user_list)
 
         bank.add_user("Tommy Hughes", "503 Hollywood", "000-00-0004", 20000)
 
