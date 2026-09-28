@@ -121,8 +121,27 @@ class AccountLinkedList:
             # print(median)
 
         return median
+
+    def merge_accounts(self, id1, id2):
+        acc1 = self.find_user(id1)
+        acc2 = self.find_user(id2)
+
+        if (self.is_same_user(acc1, acc2)):
+            merged_acc, temp_acc = self.acc_compare_id(acc1, acc2)
+
+            merged_acc.balance = acc1.balance + acc2.balance
+            self.delete_user(temp_acc.user_id)
+            
+        else:
+            print("Cannot merge accounts")
+
     
     ## HELPER FUNCTIONS
+    def is_same_user(self, acc1, acc2):
+        if acc1.name == acc2.name and acc1.address == acc2.address and acc1.ssn == acc2.ssn:
+            return True
+        return False
+
     def find_user(self, id):
         current = self.head
         while current: 
@@ -146,7 +165,7 @@ class AccountLinkedList:
 
         while current:
             # current.print_acc()
-            user_list.append([current.name, current.user_id])
+            user_list.append([current.name, current.user_id, current.balance])
             current = current.next
 
         return user_list
@@ -158,4 +177,15 @@ class AccountLinkedList:
         else:
             return False
 
+    # return smaller greater
+    def acc_compare_id(self, acc1, acc2):
+        if not acc1 or not acc2: 
+            print("Accounts do not exist")
+            return
 
+
+        if acc1.user_id > acc2.user_id:
+            return acc2, acc1
+        else:
+            return acc1, acc2
+        

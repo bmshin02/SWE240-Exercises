@@ -3,6 +3,7 @@ from tests.t2_add_user import TestAddUser
 from tests.t3_delete_user import TestDeleteUser
 from tests.t4_pay_user_to_user import TestPayUserToUser
 from tests.t5_get_median import TestGetMedian
+from tests.t6_merge_account import TestMergeAccount
 import unittest
 
 def main():
@@ -33,6 +34,9 @@ def main():
         suite.addTest(TestGetMedian("test_median_even_population"))
         suite.addTest(TestGetMedian("test_median_single_population"))
         suite.addTest(TestGetMedian("test_median_with_deletion"))
+    elif user_input == "6":
+        suite.addTest(TestMergeAccount("test_merge_acc_possible"))
+        suite.addTest(TestMergeAccount("test_merge_acc_impossible"))
 
     runner = unittest.TextTestRunner()
     runner.run(suite)
