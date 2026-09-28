@@ -1,13 +1,13 @@
 class AccountLinkedList:
     class Account:
-        def __init__(self, next, prev, user_id, name, address, ssn, init_deposit):
+        def __init__(self, next, prev, user_id, name, address, ssn, deposit):
             self.next = next
             self.prev = prev
             self.user_id = user_id
             self.name = name
             self.address = address
             self.ssn = ssn
-            self.init_deposit = init_deposit
+            self.deposit = deposit
 
         def print_acc(self):
             print("------------")
@@ -78,6 +78,15 @@ class AccountLinkedList:
         # print(f"[delete_user] successfully deleted")
         return
 
+    def pay_user_to_user(self, payer_id, payee_id, amount):
+        payer = self.find_user(payer_id)
+        payee = self.find_user(payee_id)
+
+    
+
+
+    
+    ## HELPER FUNCTIONS
     def find_user(self, id):
         if(id > self.size): 
             print("ID does not exist")
