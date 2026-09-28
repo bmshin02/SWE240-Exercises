@@ -1,10 +1,7 @@
-
-
-from src.acc_linkedlist import AccountLinkedList
-
 from tests.t1_sorted_linkedlist import TestSortedLinkedList
 from tests.t2_add_user import TestAddUser
 from tests.t3_delete_user import TestDeleteUser
+from tests.t4_pay_user_to_user import TestPayUserToUser
 import unittest
 
 def main():
@@ -26,7 +23,10 @@ def main():
         suite.addTest(TestDeleteUser("test_delete_middle"))
         suite.addTest(TestDeleteUser("test_delete_last"))
         suite.addTest(TestDeleteUser("test_delete_same_index"))
-    
+    elif user_input == "4":
+        suite.addTest(TestPayUserToUser("test_user_to_user_possible"))
+        suite.addTest(TestPayUserToUser("test_user_to_user_impossible"))
+
     runner = unittest.TextTestRunner()
     runner.run(suite)
 

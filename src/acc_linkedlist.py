@@ -7,7 +7,7 @@ class AccountLinkedList:
             self.name = name
             self.address = address
             self.ssn = ssn
-            self.deposit = deposit
+            self.balance = deposit
 
         def print_acc(self):
             print("------------")
@@ -15,7 +15,7 @@ class AccountLinkedList:
             print(f"Name: {self.name}")
             print(f"Address: {self.address}")
             print(f"SSN: {self.ssn}")
-            print(f"Initial Deposit: {self.init_deposit}")
+            print(f"Balance: {self.balance}")
             print("------------")
 
         def delete(self):
@@ -79,9 +79,28 @@ class AccountLinkedList:
         return
 
     def pay_user_to_user(self, payer_id, payee_id, amount):
+        if amount < 0: 
+            print(f"Amount is 0 or negative")
+            return 
+        
         payer = self.find_user(payer_id)
         payee = self.find_user(payee_id)
 
+        if not payer or not payee:
+            print(f"Could not find users with {payer_id} or {payee_id}")
+            return
+
+        balance = payer.balance - amount
+
+        if balance < 0: 
+            print(f"{payer.name} does not have enough money.")
+            return
+
+        payer.balance = balance
+        payee.balance += amount
+
+        # payer.print_acc()
+        # payee.print_acc()
     
     ## HELPER FUNCTIONS
     def find_user(self, id):
