@@ -15,10 +15,10 @@ class TestSortedLinkedList(unittest.TestCase):
         bank.add_user("Maya Chen", "48 Oak Street", "000-00-0002", 1200) # 1
         bank.add_user("Jordan Lee", "93 Pine Avenue", "000-00-0003", 750) # 2
 
-        accList = [["Alex Carter", 0], ["Maya Chen", 1], ["Jordan Lee", 2]]
-        current = bank.head
-        for acc in accList:
-            self.assertEqual(current.name, acc[0])
-            self.assertEqual(current.user_id, acc[1])
-            current = current.next
-        self.assertIsNone(current) 
+        expected_list = [[0, "Alex Carter", "12 Maple Lane", "000-00-0001", 500], 
+                         [1, "Maya Chen", "48 Oak Street", "000-00-0002", 1200], 
+                         [2, "Jordan Lee", "93 Pine Avenue", "000-00-0003", 750]]
+
+        actual_list = bank.generate_list() 
+
+        self.assertEqual(expected_list, actual_list)

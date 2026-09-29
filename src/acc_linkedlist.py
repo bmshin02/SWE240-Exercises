@@ -51,7 +51,7 @@ class AccountLinkedList:
                         acc.next.prev = acc
                         current.next = acc
                         self.size += 1
-                        return 
+                        return acc
                 
                 current = current.next
 
@@ -59,6 +59,7 @@ class AccountLinkedList:
             acc.prev = current
             current.next = acc
         self.size += 1
+        return acc
 
     def delete_user(self, user_id):
         acc = self.find_user(user_id)
@@ -71,8 +72,8 @@ class AccountLinkedList:
         else:
             self.head = acc.next
 
-        if not acc.next:
-            acc.prev.next = None
+        if acc.next:
+            acc.next.prev = acc.prev
 
         acc.delete()
 
@@ -126,6 +127,14 @@ class AccountLinkedList:
         acc1 = self.find_user(id1)
         acc2 = self.find_user(id2)
 
+        if id1 == id2:
+            print("IDs are the equal. Cannot merge to itself")
+            return
+
+        if not acc1 or not acc2: 
+            print("Cannot find accounts")
+            return
+
         if (self.is_same_user(acc1, acc2)):
             merged_acc, temp_acc = self.acc_compare_id(acc1, acc2)
 
@@ -135,6 +144,37 @@ class AccountLinkedList:
         else:
             print("Cannot merge accounts")
 
+    def merge_banks(self, bank1, bank2):
+        if not bank1 and not bank2:
+            print("Banks do not exist")
+            return
+
+        self = AccountLinkedList()
+        bank1_curr = bank1.head
+        bank2_curr = bank2.head
+
+        i, j = 0
+
+        while bank1_curr or bank2_curr:
+            if bank1_curr and bank2_curr:
+                if self.is_acc_id_same(bank1_curr, bank2_curr):
+                    # copy acc information and retain ID of first bank account
+                    self.dupe_acc_to_bank(self, bank1_curr) 
+                    # copy acc information and make new ID of second bank account
+                    self.add_user(bank2_curr.name, bank2_curr.address, bank2_curr.ssn, bank2_curr.balance)
+
+            # if bank1_curr.user_id == bank2_curr.user_id:
+            #     return
+            # if i < bank1_size:
+            #     return
+            # if j < bank2_size:
+            #     return
+
+            bank1_curr = bank1_curr.next
+            bank2_curr = bank2_curr.next
+        
+        
+        return merged_bank
     
     ## HELPER FUNCTIONS
     def is_same_user(self, acc1, acc2):
@@ -153,8 +193,8 @@ class AccountLinkedList:
     def is_empty(self):
         return self.size == 0
 
-
-    def print_list(self):
+    # for testing
+    def generate_list(self):
         # empty check
         if self.size == 0: 
             print(f"List is empty")
@@ -165,7 +205,12 @@ class AccountLinkedList:
 
         while current:
             # current.print_acc()
-            user_list.append([current.name, current.user_id, current.balance])
+            user_list.append([
+                              current.user_id,
+                              current.name, 
+                              current.address,
+                              current.ssn,
+                              current.balance])
             current = current.next
 
         return user_list
@@ -177,15 +222,20 @@ class AccountLinkedList:
         else:
             return False
 
-    # return smaller greater
+    # return smaller, greater, isSame
     def acc_compare_id(self, acc1, acc2):
         if not acc1 or not acc2: 
             print("Accounts do not exist")
             return
-
-
+        
         if acc1.user_id > acc2.user_id:
             return acc2, acc1
-        else:
+        elif acc1.user_id <= acc2.user_id: 
             return acc1, acc2
-        
+
+    def is_acc_id_same(self, acc1, acc2):
+        return acc1.user_id == acc2.user_id
+
+
+    def dupe_acc_to_bank(self, bank, acc):
+        return

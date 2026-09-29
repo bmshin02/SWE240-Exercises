@@ -21,10 +21,12 @@ def main():
         suite.addTest(TestAddUser("test_add_after_deletion"))
         suite.addTest(TestAddUser("test_add_after_multiple_deletions"))
     elif user_input == "3":
+        suite.addTest(TestDeleteUser("test_delete_only_account"))
         suite.addTest(TestDeleteUser("test_delete_first"))
         suite.addTest(TestDeleteUser("test_delete_middle"))
         suite.addTest(TestDeleteUser("test_delete_last"))
         suite.addTest(TestDeleteUser("test_delete_same_index"))
+        suite.addTest(TestDeleteUser("test_delete_then_add"))
     elif user_input == "4":
         suite.addTest(TestPayUserToUser("test_user_to_user_possible"))
         suite.addTest(TestPayUserToUser("test_user_to_user_impossible"))
@@ -37,6 +39,10 @@ def main():
     elif user_input == "6":
         suite.addTest(TestMergeAccount("test_merge_acc_possible"))
         suite.addTest(TestMergeAccount("test_merge_acc_impossible"))
+        suite.addTest(TestMergeAccount("test_merge_acc_with_nonexistent"))
+        suite.addTest(TestMergeAccount("test_merge_acc_with_self"))
+    elif user_input == "7": 
+        return
 
     runner = unittest.TextTestRunner()
     runner.run(suite)
