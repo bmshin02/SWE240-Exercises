@@ -41,10 +41,10 @@ class TestAddUser(unittest.TestCase):
         actual_list = bank.generate_list()
         self.assertEqual(expected_list, actual_list)
 
-        bank.delete_user(1)
+        bank.delete_user(0)
 
         expected_list = [
-            [0, "Alex Carter", "12 Maple Lane", "000-00-0001", 500],
+            [1, "Maya Chen", "48 Oak Street", "000-00-0002", 1200],
             [2, "Jordan Lee", "93 Pine Avenue", "000-00-0003", 750]
         ]
 
@@ -54,8 +54,8 @@ class TestAddUser(unittest.TestCase):
         bank.add_user("Tommy Hughes", "503 Hollywood", "000-00-0004", 20000)
 
         expected_list = [
-            [0, "Alex Carter", "12 Maple Lane", "000-00-0001", 500],
-            [1, "Tommy Hughes", "503 Hollywood", "000-00-0004", 20000],
+            [0, "Tommy Hughes", "503 Hollywood", "000-00-0004", 20000],
+            [1, "Alex Carter", "12 Maple Lane", "000-00-0001", 500],
             [2, "Jordan Lee", "93 Pine Avenue", "000-00-0003", 750]
         ]
 
