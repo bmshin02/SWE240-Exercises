@@ -145,34 +145,46 @@ class AccountLinkedList:
             print("Cannot merge accounts")
 
     def merge_banks(self, bank1, bank2):
-        if not bank1 and not bank2:
+        if bank1 is None or bank2 is None:
             print("Banks do not exist")
             return
 
-        self = AccountLinkedList()
+        merged_bank = AccountLinkedList()
         bank1_curr = bank1.head
         bank2_curr = bank2.head
 
-        i, j = 0
+        # Reserve existing IDs before assigning new IDs to conflicts.
+        next_id = 0
+        while bank1_curr or bank2_curr:
+            if bank1_curr:
+                next_id = max(next_id, bank1_curr.user_id + 1)
+                bank1_curr = bank1_curr.next
+            if bank2_curr:
+                next_id = max(next_id, bank2_curr.user_id + 1)
+                bank2_curr = bank2_curr.next
+
+        bank1_curr = bank1.head
+        bank2_curr = bank2.head
 
         while bank1_curr or bank2_curr:
-            if bank1_curr and bank2_curr:
-                if self.is_acc_id_same(bank1_curr, bank2_curr):
-                    # copy acc information and retain ID of first bank account
-                    self.dupe_acc_to_bank(self, bank1_curr) 
-                    # copy acc information and make new ID of second bank account
-                    self.add_user(bank2_curr.name, bank2_curr.address, bank2_curr.ssn, bank2_curr.balance)
-
-            # if bank1_curr.user_id == bank2_curr.user_id:
-            #     return
-            # if i < bank1_size:
-            #     return
-            # if j < bank2_size:
-            #     return
-
-            bank1_curr = bank1_curr.next
-            bank2_curr = bank2_curr.next
-        
+            if bank1_curr is None:
+                self.dupe_acc_to_bank(merged_bank, bank2_curr)
+                bank2_curr = bank2_curr.next
+            elif bank2_curr is None:
+                self.dupe_acc_to_bank(merged_bank, bank1_curr)
+                bank1_curr = bank1_curr.next
+            elif bank1_curr.user_id < bank2_curr.user_id:
+                self.dupe_acc_to_bank(merged_bank, bank1_curr)
+                bank1_curr = bank1_curr.next
+            elif bank1_curr.user_id > bank2_curr.user_id:
+                self.dupe_acc_to_bank(merged_bank, bank2_curr)
+                bank2_curr = bank2_curr.next
+            else:
+                self.dupe_acc_to_bank(merged_bank, bank1_curr)
+                self.dupe_acc_to_bank(merged_bank, bank2_curr, user_id=next_id)
+                next_id += 1
+                bank1_curr = bank1_curr.next
+                bank2_curr = bank2_curr.next
         
         return merged_bank
     
@@ -222,7 +234,7 @@ class AccountLinkedList:
         else:
             return False
 
-    # return smaller, greater, isSame
+    # return smaller, greater
     def acc_compare_id(self, acc1, acc2):
         if not acc1 or not acc2: 
             print("Accounts do not exist")
@@ -237,5 +249,34 @@ class AccountLinkedList:
         return acc1.user_id == acc2.user_id
 
 
-    def dupe_acc_to_bank(self, bank, acc):
-        return
+    def dupe_acc_to_bank(self, bank, acc, user_id=None):
+        new_acc = bank.Account(None, None, -1, acc.name, acc.address, acc.ssn, acc.balance)
+        
+        new_acc.user_id = acc.user_id if user_id is None else user_id
+
+        if bank.is_empty(): 
+            bank.head = new_acc
+            bank.tail = new_acc
+        elif new_acc.user_id < bank.head.user_id:
+            new_acc.next = bank.head
+            bank.head.prev = new_acc
+            bank.head = new_acc
+        else: 
+            current = bank.head
+            while current.next and current.next.user_id < new_acc.user_id:
+                current = current.next
+
+            if current.user_id == new_acc.user_id or (
+                current.next and current.next.user_id == new_acc.user_id
+            ):
+                raise ValueError(f"Account ID {new_acc.user_id} already exists")
+
+            new_acc.next = current.next
+            new_acc.prev = current
+            if current.next:
+                current.next.prev = new_acc
+            else:
+                bank.tail = new_acc
+            current.next = new_acc
+        bank.size += 1
+        return new_acc

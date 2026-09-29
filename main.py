@@ -4,6 +4,7 @@ from tests.t3_delete_user import TestDeleteUser
 from tests.t4_pay_user_to_user import TestPayUserToUser
 from tests.t5_get_median import TestGetMedian
 from tests.t6_merge_account import TestMergeAccount
+from tests.t7_merge_bank import TestMergeBank
 import unittest
 
 def main():
@@ -42,7 +43,8 @@ def main():
         suite.addTest(TestMergeAccount("test_merge_acc_with_nonexistent"))
         suite.addTest(TestMergeAccount("test_merge_acc_with_self"))
     elif user_input == "7": 
-        return
+        suite.addTest(TestMergeBank("test_merge_bank_possible"))
+        
 
     runner = unittest.TextTestRunner()
     runner.run(suite)
