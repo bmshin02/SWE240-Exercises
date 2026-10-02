@@ -39,6 +39,12 @@ class AccountLinkedList:
 
         if self.is_empty(): 
             self.head = acc
+            self.tail = acc
+        elif self.head.user_id > 0:
+            acc.user_id = 0
+            acc.next = self.head
+            self.head.prev = acc
+            self.head = acc
         else: 
             current = self.head
             while current.next:
@@ -52,11 +58,13 @@ class AccountLinkedList:
                         current.next = acc
                         self.size += 1
                         return acc
-                
+                    
                 current = current.next
 
-            # current next is null than next is new account
+            # Append after the largest existing ID.
+            acc.user_id = current.user_id + 1
             acc.prev = current
+            self.tail = acc
             current.next = acc
         self.size += 1
         return acc
@@ -74,6 +82,8 @@ class AccountLinkedList:
 
         if acc.next:
             acc.next.prev = acc.prev
+        else:
+            self.tail = acc.prev
 
         acc.delete()
 
@@ -145,49 +155,49 @@ class AccountLinkedList:
             print("Cannot merge accounts")
 
     def merge_banks(self, bank1, bank2):
-        if bank1 is None or bank2 is None:
-            print("Banks do not exist")
-            return
-
         merged_bank = AccountLinkedList()
-        bank1_curr = bank1.head
-        bank2_curr = bank2.head
 
-        # Reserve existing IDs before assigning new IDs to conflicts.
-        next_id = 0
-        while bank1_curr or bank2_curr:
-            if bank1_curr:
-                next_id = max(next_id, bank1_curr.user_id + 1)
-                bank1_curr = bank1_curr.next
-            if bank2_curr:
-                next_id = max(next_id, bank2_curr.user_id + 1)
-                bank2_curr = bank2_curr.next
+        largest_existing_id = max(
+            bank1.tail.user_id if bank1.tail else -1,
+            bank2.tail.user_id if bank2.tail else -1
+        )
+        next_id = largest_existing_id + 1
 
-        bank1_curr = bank1.head
-        bank2_curr = bank2.head
+        b1_curr = bank1.head
+        b2_curr = bank2.head
 
-        while bank1_curr or bank2_curr:
-            if bank1_curr is None:
-                self.dupe_acc_to_bank(merged_bank, bank2_curr)
-                bank2_curr = bank2_curr.next
-            elif bank2_curr is None:
-                self.dupe_acc_to_bank(merged_bank, bank1_curr)
-                bank1_curr = bank1_curr.next
-            elif bank1_curr.user_id < bank2_curr.user_id:
-                self.dupe_acc_to_bank(merged_bank, bank1_curr)
-                bank1_curr = bank1_curr.next
-            elif bank1_curr.user_id > bank2_curr.user_id:
-                self.dupe_acc_to_bank(merged_bank, bank2_curr)
-                bank2_curr = bank2_curr.next
-            else:
-                self.dupe_acc_to_bank(merged_bank, bank1_curr)
-                self.dupe_acc_to_bank(merged_bank, bank2_curr, user_id=next_id)
-                next_id += 1
-                bank1_curr = bank1_curr.next
-                bank2_curr = bank2_curr.next
-        
+        while b1_curr or b2_curr:
+            acc = None
+            if b1_curr and b2_curr:
+                if b1_curr.user_id == b2_curr.user_id:
+                    merged_bank.add_user_with_id(b1_curr.name, b1_curr.address, b1_curr.ssn, b1_curr.balance, b1_curr.user_id)
+                    # Reassign bank2's conflict; insertion keeps the result sorted.
+                    merged_bank.add_user_with_id(b2_curr.name, b2_curr.address, b2_curr.ssn, b2_curr.balance, next_id)
+                    next_id += 1
+                    b1_curr = b1_curr.next
+                    b2_curr = b2_curr.next
+                elif b1_curr.user_id < b2_curr.user_id:
+                    acc = b1_curr
+                    b1_curr = b1_curr.next
+                elif b1_curr.user_id > b2_curr.user_id:
+                    acc = b2_curr
+                    b2_curr = b2_curr.next
+
+            elif b1_curr:
+                acc = b1_curr
+                b1_curr = b1_curr.next
+
+            elif b2_curr:
+                acc = b2_curr
+                b2_curr = b2_curr.next
+            # Equal IDs were already copied above; other branches select one account.
+            if acc is not None:
+                merged_bank.add_user_with_id(
+                    acc.name, acc.address, acc.ssn, acc.balance, acc.user_id
+                )
+
         return merged_bank
-    
+
     ## HELPER FUNCTIONS
     def is_same_user(self, acc1, acc2):
         if acc1.name == acc2.name and acc1.address == acc2.address and acc1.ssn == acc2.ssn:
@@ -249,34 +259,37 @@ class AccountLinkedList:
         return acc1.user_id == acc2.user_id
 
 
-    def dupe_acc_to_bank(self, bank, acc, user_id=None):
-        new_acc = bank.Account(None, None, -1, acc.name, acc.address, acc.ssn, acc.balance)
-        
-        new_acc.user_id = acc.user_id if user_id is None else user_id
 
-        if bank.is_empty(): 
-            bank.head = new_acc
-            bank.tail = new_acc
-        elif new_acc.user_id < bank.head.user_id:
-            new_acc.next = bank.head
-            bank.head.prev = new_acc
-            bank.head = new_acc
+
+
+
+    def add_user_with_id(self, name, address, ssn, init_deposit, user_id): 
+        acc = self.Account(None, None, -1, name, address, ssn, init_deposit)
+        acc.user_id = user_id
+
+        if self.is_empty(): 
+            self.head = acc
+            self.tail = acc
         else: 
-            current = bank.head
-            while current.next and current.next.user_id < new_acc.user_id:
+            current = self.head
+            while current:
+                # when we reach a point where current is greater, place acc before current
+                if current.user_id > acc.user_id:
+                    if current.prev:
+                        current.prev.next = acc
+                    else:
+                        self.head = acc
+                    acc.prev = current.prev
+                    acc.next = current
+                    current.prev = acc
+                    self.size += 1
+                    return acc
+                
                 current = current.next
 
-            if current.user_id == new_acc.user_id or (
-                current.next and current.next.user_id == new_acc.user_id
-            ):
-                raise ValueError(f"Account ID {new_acc.user_id} already exists")
-
-            new_acc.next = current.next
-            new_acc.prev = current
-            if current.next:
-                current.next.prev = new_acc
-            else:
-                bank.tail = new_acc
-            current.next = new_acc
-        bank.size += 1
-        return new_acc
+            # current next is null than next is new account
+            acc.prev = self.tail
+            self.tail.next = acc
+            self.tail = acc
+        self.size += 1
+        return acc
