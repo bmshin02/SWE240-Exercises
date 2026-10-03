@@ -1,4 +1,4 @@
-"""Run with: python3 -B t2_arithmetic_expression"""
+"""Run with: python3 -B t2_arithmetic_expression.py"""
 
 import unittest
 
