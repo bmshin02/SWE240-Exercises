@@ -14,3 +14,6 @@ class Stack:
         return self.data[-1]
     def size(self):
         return len(self.data)
+
+    def sum(self):
+        return sum(self.data)
