@@ -1,6 +1,12 @@
 """Binary Search Tree of student records, ordered by last name (case-insensitive).
 
-Student-written. Sources used: (cite here as you go).
+Source: M. T. Goodrich, R. Tamassia and M. H. Goldwasser, "Data Structures and
+Algorithms in Python", John Wiley & Sons, 2013.
+  - Chapter 8, section 8.4: tree traversals (breadth-first 8.4.2, in-order and
+    the binary search tree property 8.4.3, pre-order and post-order 8.4.1).
+  - Chapter 11, section 11.1: searching, inserting into and deleting from a
+    binary search tree (Code Fragments 11.2 and 11.3; deletion in 11.1.3,
+    replacing a node that has two children with its predecessor).
 """
 from node import Node
 from student import normalize_key
