@@ -92,7 +92,7 @@ class AccountLinkedList:
         return
 
     def pay_user_to_user(self, payer_id, payee_id, amount):
-        if amount < 0: 
+        if amount <= 0:
             print(f"Amount is 0 or negative")
             return 
         

@@ -35,6 +35,7 @@ def main():
     elif user_input == "4":
         suite.addTest(TestPayUserToUser("test_user_to_user_possible"))
         suite.addTest(TestPayUserToUser("test_user_to_user_impossible"))
+        suite.addTest(TestPayUserToUser("test_user_to_user_invalid"))
     elif user_input == "5":
         suite.addTest(TestGetMedian("test_median_empty"))
         suite.addTest(TestGetMedian("test_median_small_population"))
