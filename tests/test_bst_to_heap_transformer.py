@@ -1,7 +1,7 @@
 import unittest
 
-from ds_heap.bst import BST
-from ds_heap.bst_to_heap_transformer import BSTToHeapTransformer
+from bst import BST
+from bst_to_heap_transformer import BSTToHeapTransformer
 from tests.helpers import is_complete, is_heap
 
 

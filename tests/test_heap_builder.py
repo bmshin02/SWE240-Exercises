@@ -1,6 +1,6 @@
 import unittest
 
-from ds_heap.heap_builder import HeapBuilder
+from heap_builder import HeapBuilder
 from tests.helpers import is_complete, is_heap, values_of
 
 

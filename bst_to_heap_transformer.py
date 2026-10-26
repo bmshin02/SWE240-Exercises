@@ -1,6 +1,6 @@
 from collections import deque
 
-from .heap_builder import HeapBuilder
+from heap_builder import HeapBuilder
 
 
 class BSTToHeapTransformer:

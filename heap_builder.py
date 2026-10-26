@@ -1,6 +1,6 @@
 import operator
 
-from .node import Node
+from node import Node
 
 # Approach based on bottom-up heap construction from
 # Goodrich et al., "Data Structures and Algorithms in Python", section 9.3.6.
