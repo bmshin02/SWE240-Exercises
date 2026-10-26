@@ -1,3 +1,6 @@
+# Circular array queue based on ArrayQueue from Goodrich et al.,
+# "Data Structures and Algorithms in Python", section 6.2.2.
+
 class Queue:
 
     DEFAULT_CAPACITY = 10

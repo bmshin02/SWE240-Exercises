@@ -6,6 +6,8 @@ class Stack:
         self.data.append(item)
 
     def pop(self):
+        if len(self.data) == 0:
+            raise IndexError("Cannot pop from an empty stack")
         return self.data.pop()
 
     def peek(self):

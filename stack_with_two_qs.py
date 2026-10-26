@@ -2,7 +2,7 @@ from queue import Queue
 
 # https://www.youtube.com/watch?v=N7RykWhHogk
 
-class StackWithTwoQs(Queue): 
+class StackWithTwoQs:
     def __init__(self):
         self.queueOne = Queue()
         self.queueTwo = Queue()
