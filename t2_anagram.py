@@ -52,8 +52,8 @@ class AnagramTests(unittest.TestCase):
         self.check_count("ab aab abb", 3)
 
     def test_hash_collision_does_not_merge_different_roots(self):
-        # Both sums equal 197, but 'ad' and 'bc' are different roots.
-        self.check_count("ad bc", 2)
+        # 'bp' and 'eee' share bucket 3346, but they are different roots.
+        self.check_count("bp eee", 2)
 
     def test_non_ascii_characters_are_delimiters(self):
         # The assignment allows only a-z, A-Z, and 0-9 within words.

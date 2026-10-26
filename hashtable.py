@@ -10,11 +10,14 @@ class HashTable:
         if not isinstance(x, str):
             raise TypeError("Keys must be strings")
 
+        # Polynomial hash code from Goodrich et al., "Data Structures and
+        # Algorithms in Python", section 10.2.1. Multiplying by 33 at each step
+        # makes the position of a character matter, so "ab" and "ba" differ.
         total = 0
         for character in x:
-            total += ord(character)
-            
-        return total % len(self.HashTable)
+            total = (total * 33 + ord(character)) % len(self.HashTable)
+
+        return total
 
     def insert(self, x):
         index = self.hash(x)

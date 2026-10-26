@@ -16,12 +16,12 @@ class HashTableTests(unittest.TestCase):
         self.assertEqual(table.size(), 1)
 
     def test_collision_keeps_both_keys(self):
-        # These strings have the same character sum and share a bucket.
+        # With 10 buckets, these strings both hash to index 6.
         table = HashTable()
         table.insert("abc")
-        table.insert("cba")
-        self.assertEqual(table.hash("abc"), table.hash("cba"))
-        self.assertEqual(table.HashTable[table.hash("abc")], ["abc", "cba"])
+        table.insert("dog")
+        self.assertEqual(table.hash("abc"), table.hash("dog"))
+        self.assertEqual(table.HashTable[table.hash("abc")], ["abc", "dog"])
         self.assertEqual(table.size(), 2)
 
     def test_duplicate_does_not_increase_size(self):
@@ -59,6 +59,10 @@ class HashTableTests(unittest.TestCase):
         table.insert("banana")
         self.assertEqual(table.HashTable[0], ["apple", "banana"])
         self.assertEqual(table.size(), 2)
+
+    def test_character_order_changes_hash(self):
+        table = HashTable(capacity=10007)
+        self.assertNotEqual(table.hash("ab"), table.hash("ba"))
 
     def test_buckets_are_independent(self):
         table = HashTable()
