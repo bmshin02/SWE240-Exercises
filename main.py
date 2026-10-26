@@ -2,8 +2,8 @@ import sys
 from pathlib import Path
 
 from anagram import print_anagram_results
-from t1_hashtable import run_tests as run_hashtable_tests
-from t2_anagram import run_tests as run_anagram_tests
+from tests.t1_hashtable import run_tests as run_hashtable_tests
+from tests.t2_anagram import run_tests as run_anagram_tests
 
 
 if __name__ == "__main__":
