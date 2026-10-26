@@ -1,4 +1,4 @@
-"""Run with: python3 -B t3_queue.py.
+"""Run from the project folder with: python3 -B -m unittest -v tests.t3_queue
 
 poll() is expected to return the front element without removing it.
 Empty dequeue/poll operations are expected to raise IndexError.

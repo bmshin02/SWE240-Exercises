@@ -1,4 +1,4 @@
-"""Run with: python3 -B t4_stack_with_two_queues.py."""
+"""Run from the project folder with: python3 -B -m unittest -v tests.t4_stack_with_two_queues"""
 
 import unittest
 
